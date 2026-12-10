@@ -18,9 +18,10 @@ From reading the source:
 - CI (`.github/workflows/ci.yml`) runs format, analyze and `dart test` on `windows-latest` and `macos-latest`, using a pinned Flutter SDK. Flutter is needed because pub resolves a `flutter:` environment constraint only inside the `flutter` tool (dart.dev, pubspec "Flutter SDK constraints", read 2026-10-26). Both OSes run because public-repo runners are free and macOS had no other real-machine check (maintainer, 2026-10-26, #7).
 - `example/` is resolved before analyze. Without that, root `dart analyze` on a fresh checkout reports 198 issues from `example/` (measured 2026-10-26, #7).
 - Dependabot also watches the workflow's actions: monthly, grouped.
+- **Publishing is a tag push, approved in GitHub.** Pushing a `v<version>` tag runs `.github/workflows/publish.yml`, which waits for approval in the GitHub environment `pub.dev` and then runs `flutter pub publish --force` with the OIDC token `dart-lang/setup-dart` fetches, on Flutter 3.47.1, the CI pin; the `environment` asks for Flutter, so a Dart-only SDK cannot publish it. pub.dev accepts the upload only because its admin page names this repository, the tag pattern `v{{version}}` and that environment, and only when `pubspec.yaml`'s `version` equals the tag's (dart.dev "Automated publishing", read 2026-12-10). The tag push asks for a publish; approving the run is the publish.
 
 ## Code
-- `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `.pubignore`, `analysis_options.yaml`, `LICENSE`, `.github/dependabot.yml`, `.github/workflows/ci.yml`
+- `pubspec.yaml`, `CHANGELOG.md`, `README.md`, `.pubignore`, `analysis_options.yaml`, `LICENSE`, `.github/dependabot.yml`, `.github/workflows/ci.yml`, `.github/workflows/publish.yml`
 
 ## Reference behaviour
 **None.**
